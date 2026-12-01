@@ -1,0 +1,164 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نورتي ❤️</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffd6e7, #fff0f6, #ffe3ec);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: #3a1626;
+    }
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid #ffc2d4;
+      border-radius: 26px;
+      padding: 28px 22px;
+      box-shadow: 0 20px 45px rgba(214, 51, 108, 0.16);
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: #ffe5ee;
+      color: #c9184a;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 1.65rem; color: #c9184a; margin-bottom: 10px; }
+    .message {
+      line-height: 1.9;
+      margin-bottom: 18px;
+      font-size: 1rem;
+      color: #4a2334;
+      white-space: pre-line;
+    }
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid #ffacc4;
+      margin-bottom: 12px;
+      font-size: 1rem;
+      text-align: center;
+      outline: none;
+      background: #fff;
+    }
+    input:focus { border-color: #e11d48; }
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #e11d48, #be123c);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    button:hover { opacity: 0.95; transform: translateY(-1px); }
+    .error { color: #b91c1c; font-size: 0.9rem; margin-top: 8px; display: none; }
+    #content { display: none; }
+    .counters {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .box {
+      background: #fff3f7;
+      border: 1px solid #ffc2d4;
+      border-radius: 18px;
+      padding: 14px 10px;
+    }
+    .box strong { display: block; font-size: 1.4rem; color: #c9184a; margin-bottom: 4px; }
+    .box span { font-size: 0.84rem; color: #6b364c; line-height: 1.4; display: block; }
+    .media-box { margin-top: 16px; display: flex; flex-direction: column; gap: 14px; }
+    img {
+      width: 100%;
+      border-radius: 18px;
+      max-height: 380px;
+      object-fit: cover;
+      background: #14080e;
+      border: 1px solid #ffd6e4;
+    }
+  </style>
+</head>
+<body>
+  <div class="card" id="lock-screen">
+    <div class="badge">صفحة خاصة</div>
+    <h1>أهلاً بك 🔒</h1>
+    <p class="message">اكتب التاريخ عشان تفتح الصفحة</p>
+    <input type="text" id="pass-input" placeholder="مثال: 8/5/2026" />
+    <button onclick="unlock()">دخول</button>
+    <div class="error" id="error-msg">التاريخ غلط، جرّب تاني ❤️</div>
+  </div>
+
+  <div class="card" id="content">
+    <div class="badge">ذكرياتنا</div>
+    <h1 id="page-title"></h1>
+    <p class="message" id="page-message"></p>
+
+    <div class="counters">
+      <div class="box">
+        <strong id="days-first">0 يوم</strong>
+        <span>من 8/5/2026</span>
+      </div>
+      <div class="box">
+        <strong id="days-second">0 يوم</strong>
+        <span>من 8/5/2026</span>
+      </div>
+    </div>
+
+    <div class="media-box">
+      <img id="main-photo" src="" alt="صورتنا" />
+    </div>
+  </div>
+
+  <script>
+    const CONFIG = {
+      allowedPasswords: ["8/5/2026", "08/05/2026", "8-5-2026", "08-05-2026"],
+      title: "إلى نورتي ❤️",
+      message: "بحبك وكلمه بحبك دي الكلمه الوحيده الي عمري ما كنت كداب فيها انا اه سعات بكدب في حجات بس الكلمه دي عمرها ما كانت كدبه ولله يا نور انا عمري ما فكرت في غيرك وبحبك اوي يبنتي وفعلا فعلا انا قلبي مليان بيكي من اول يوم شوفتك في ساعت الحفله لو تفتكري كنتي قمر وكل يوم ونا معاكي بتبقي احلي ف عمري ما هشوف غيرك اصلا ولما بغلط اعتبريها بشوف غلاوتك عندي يستي وبلاش نشيل من بعض اصل هقولك انا ونتي لي بعض لو حصل ايه وكمان مين هيستحمل هبلك وعبطتك غيري ها ف وكمان الحلاوه دي لازم تكون ليا انا وبس ف المهم فكك من كل الكلام ده بق فعلا انا بحبك اوي يا نورتي ❤",
+      photoFile: "photo.jpg",
+      firstDate: new Date(2026, 4, 8),
+      secondDate: new Date(2026, 4, 8)
+    };
+
+    document.getElementById("page-title").textContent = CONFIG.title;
+    document.getElementById("page-message").textContent = CONFIG.message;
+    document.getElementById("main-photo").src = CONFIG.photoFile;
+
+    function unlock() {
+      const val = document.getElementById("pass-input").value.trim();
+      if (CONFIG.allowedPasswords.includes(val)) {
+        document.getElementById("lock-screen").style.display = "none";
+        document.getElementById("content").style.display = "block";
+        updateCounters();
+      } else {
+        document.getElementById("error-msg").style.display = "block";
+      }
+    }
+
+    function updateCounters() {
+      const now = new Date();
+      const diffFirst = Math.floor((now - CONFIG.firstDate) / (1000 * 60 * 60 * 24));
+      const diffSecond = Math.floor((now - CONFIG.secondDate) / (1000 * 60 * 60 * 24));
+
+      document.getElementById("days-first").textContent = Math.max(0, diffFirst) + " يوم";
+      document.getElementById("days-second").textContent = Math.max(0, diffSecond) + " يوم";
+    }
+  </script>
+</body>
+</html>
